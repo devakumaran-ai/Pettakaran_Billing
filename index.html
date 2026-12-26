@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Pettakaran Bikers — Billing</title>
+<style>
+  :root{
+    --bg:#0a0a0b; --panel:#141416; --panel2:#1b1b1e; --line:#2c2a24;
+    --gold:#d4af37; --gold2:#f0d67c; --gold-dim:#8a7326;
+    --text:#f4f1e8; --muted:#a49e8d; --green:#25d366; --red:#e05a4e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scrollbar-color:var(--gold) #171717; scrollbar-width:auto}
+  ::-webkit-scrollbar{width:14px;height:14px}
+  ::-webkit-scrollbar-track{background:#171717;border-left:1px solid var(--line)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold-dim));border-radius:8px;border:3px solid #171717;min-height:48px}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffe89a,var(--gold2) 55%,var(--gold))}
+  body{margin:0;background:radial-gradient(1100px 500px at 50% -120px,rgba(212,175,55,.14),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select{font:inherit}
+  button{cursor:pointer;min-height:42px}
+  input,select{min-height:44px;background:#0f0f10;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 12px;width:100%}
+  input:focus,select:focus{outline:2px solid rgba(212,175,55,.55);border-color:var(--gold)}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600;letter-spacing:.02em}
+
+  header{border-bottom:1px solid var(--line);background:rgba(10,10,11,.92);position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+  .head-in{max-width:1240px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{flex:1;min-width:220px}
+  .brand h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,4vw,32px);letter-spacing:.14em;color:var(--gold2);font-weight:700}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .head-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  .btn:hover{border-color:var(--gold-dim)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#191304;border-color:var(--gold)}
+  .btn-gold:hover{filter:brightness(1.07)}
+  .btn-wa{background:var(--green);color:#062b16;border-color:var(--green)}
+  .btn-danger{color:#ffb3ab}
+  .btn-small{min-height:38px;padding:7px 12px;font-size:14px}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  main{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:20px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:20px}
+  .card h2{margin:0 0 14px;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+  .card h2 .sub{display:block;margin-top:3px;font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--muted);font-weight:500}
+  .fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:640px){.fields{grid-template-columns:1fr}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--gold-dim);background:#191712;color:var(--text);border-radius:12px;padding:10px 14px;text-align:left;min-height:48px}
+  .chip:hover{border-color:var(--gold);background:#211d12}
+  .chip b{display:block;font-size:15px}
+  .chip span{color:var(--gold2);font-size:13px;font-weight:700}
+  .chip .plus{color:var(--gold);font-weight:900}
+  .custom{display:grid;grid-template-columns:2fr 1fr 84px auto;gap:10px;margin-top:14px}
+  @media(max-width:640px){.custom{grid-template-columns:1fr 1fr}.custom .wide{grid-column:1/-1}}
+  .empty{color:var(--muted);font-size:14px;padding:8px 0}
+
+  .lines{margin-top:6px}
+  .line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .line:last-child{border-bottom:none}
+  .line .nm{font-weight:600;overflow-wrap:anywhere}
+  .line .unit{color:var(--muted);font-size:13px}
+  .line .amt{font-weight:800;min-width:76px;text-align:right}
+  .qty{display:inline-flex;align-items:center;gap:6px}
+  .qty button{width:38px;height:38px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--gold2);font-size:18px;font-weight:800;line-height:1}
+  .qty b{min-width:24px;text-align:center}
+  .rm{width:38px;height:38px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--red);font-size:17px}
+  .line-price{width:96px;min-height:38px;padding:5px 8px}
+
+  .payrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.payrow{grid-template-columns:1fr}}
+  .paid-box{border:1px solid var(--gold-dim);background:#191712;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .paid-box .lbl{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .paid-box .val{font-size:22px;font-weight:900;color:var(--gold2)}
+  .paid-tag{background:var(--green);color:#062b16;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+  .toggle{display:flex;align-items:center;gap:12px;padding:12px 2px 2px;cursor:pointer;min-height:48px}
+  .toggle input{width:24px;height:24px;min-height:24px;accent-color:var(--gold);flex:none}
+  .toggle span{font-size:15px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .actions .full{grid-column:1/-1}
+  .actions .btn{min-height:52px;font-size:16px}
+  @media(max-width:480px){.actions{grid-template-columns:1fr}}
+
+  .preview-wrap{position:sticky;top:96px}
+  @media(max-width:900px){.preview-wrap{position:static}}
+  .receipt{background:linear-gradient(180deg,#171713,#101010);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:22px 20px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .receipt .r-brand{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.16em;color:var(--gold2);margin:0}
+  .receipt .r-sub{text-align:center;color:var(--muted);letter-spacing:.3em;font-size:11px;text-transform:uppercase;margin:4px 0 16px}
+  .r-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;border-top:1px dashed var(--gold-dim);border-bottom:1px dashed var(--gold-dim);padding:12px 0}
+  .r-meta div span{color:var(--muted);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .r-sec{margin-top:14px}
+  .r-sec h3{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .r-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
+  .r-row .q{color:var(--muted);font-size:13px}
+  .r-totals{border-top:1px dashed var(--gold-dim);margin-top:14px;padding-top:12px}
+  .r-grand{display:flex;justify-content:space-between;font-size:21px;font-weight:900;color:var(--gold2);margin-top:8px}
+  .r-pay{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+  .r-thanks{text-align:center;margin:20px 0 2px;font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--gold2)}
+  .r-none{color:var(--muted);font-size:14px;text-align:center;padding:14px 0 4px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
+  .stat span{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .stat b{font-size:22px;color:var(--gold2)}
+  .hist-tools{display:grid;grid-template-columns:1fr 200px;gap:12px;margin-bottom:12px}
+  @media(max-width:640px){.hist-tools{grid-template-columns:1fr}}
+  .hist{max-height:460px;overflow:auto;padding-right:4px}
+  .hist-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel2)}
+  .hist-item .info{flex:1;min-width:200px}
+  .hist-item .info b{font-size:15px}
+  .hist-item .info div{color:var(--muted);font-size:13px;margin-top:2px}
+  .hist-item .total{font-weight:900;color:var(--gold2);font-size:17px}
+
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.admin-grid{grid-template-columns:1fr}}
+  .admin-item{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:8px;margin-bottom:8px}
+  .admin-item input{min-height:42px}
+  .admin-add{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;margin-top:12px}
+  .admin-note{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .admin-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--gold-dim);border-radius:16px;padding:24px;width:min(420px,100%)}
+  .modal h2{margin:0 0 6px;color:var(--gold2);font-size:20px}
+  .modal p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .modal .field{margin-bottom:14px}
+  .modal .row{display:flex;gap:10px;margin-top:6px}
+  .modal .row .btn{flex:1;min-height:50px}
+  .err{color:#ffb3ab;font-size:14px;min-height:20px;margin:0 0 8px}
+
+  #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#201c10;border:1px solid var(--gold);color:var(--text);padding:13px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:min(92vw,520px);text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{max-width:1240px;margin:0 auto;padding:0 18px 44px;color:var(--muted);font-size:13px;text-align:center}
+  [hidden]{display:none!important}
+  #printReceipt{display:none}
+
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    header,main,footer,#toast,.modal-bg{display:none!important}
+    #printReceipt{display:block;font-family:Georgia,"Times New Roman",serif;color:#000;max-width:640px;margin:0 auto;padding:28px 22px}
+    #printReceipt .p-brand{text-align:center;font-size:27px;letter-spacing:.16em;margin:0}
+    #printReceipt .p-sub{text-align:center;letter-spacing:.32em;font-size:11px;text-transform:uppercase;margin:5px 0 18px}
+    #printReceipt .p-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;font-size:14px;border-top:1px dashed #000;border-bottom:1px dashed #000;padding:12px 0;font-family:Arial,sans-serif}
+    #printReceipt .p-meta span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#444}
+    #printReceipt h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:18px 0 8px}
+    #printReceipt .p-row{display:flex;justify-content:space-between;gap:14px;font-size:15px;padding:4px 0;font-family:Arial,sans-serif}
+    #printReceipt .p-totals{border-top:1px dashed #000;margin-top:16px;padding-top:12px;font-family:Arial,sans-serif}
+    #printReceipt .p-grand{display:flex;justify-content:space-between;font-size:22px;font-weight:900;margin-top:8px}
+    #printReceipt .p-thanks{text-align:center;font-size:18px;margin:26px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <h1>PETTAKARAN BIKERS</h1>
+      <p>Uthangarai &bull; Billing</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn" id="downloadBtn" type="button" title="Download this page as index.html for Vercel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download index.html
+      </button>
+      <button class="btn" id="adminBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span id="adminBtnText">Admin Lock</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2>Customer</h2>
+        <div class="fields">
+          <div><label for="custName">Customer Name</label><input id="custName" type="text" placeholder="e.g. Kumar" autocomplete="off"></div>
+          <div><label for="custPhone">Phone / WhatsApp Number</label><input id="custPhone" type="tel" inputmode="tel" placeholder="e.g. 9876543210" autocomplete="off"></div>
+          <div><label for="bikeNo">Bike Number</label><input id="bikeNo" type="text" placeholder="e.g. TN 24 AB 1234" autocomplete="off" style="text-transform:uppercase"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Labour Charges<span class="sub">Tap an item to add it to the bill.</span></h2>
+        <div class="chips" id="labourChips"></div>
+        <div class="custom">
+          <input class="wide" id="labourCustomName" type="text" placeholder="Custom labour work">
+          <input id="labourCustomPrice" type="number" min="0" step="1" placeholder="Price ₹">
+          <input id="labourCustomQty" type="number" min="1" step="1" value="1" aria-label="Quantity">
+          <button class="btn btn-gold" type="button" data-custom="labour">+ Add</button>
+        </div>
+        <div class="lines" id="labourLines"></div>
+      </section>
+
+      <section class="card">
+        <h2>Spare Parts<span class="sub">Tap a part to add it to the bill.</span></h2>
+        <div class="chips" id="spareChips"></div>
+        <div class="custom">
+          <input class="wide" id="spareCustomName" type="text" placeholder="Custom spare part">
+          <input id="spareCustomPrice" type="number" min="0" step="1" placeholder="Price ₹">
+          <input id="spareCustomQty" type="number" min="1" step="1" value="1" aria-label="Quantity">
+          <button class="btn btn-gold" type="button" data-custom="spare">+ Add</button>
+        </div>
+        <div class="lines" id="spareLines"></div>
+      </section>
+
+      <section class="card">
+        <h2>Payment</h2>
+        <div class="payrow">
+          <div>
+            <label for="payMethod">Payment Method</label>
+            <select id="payMethod">
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>Card</option>
+            </select>
+          </div>
+          <div>
+            <label>Full Payment</label>
+            <div class="paid-box">
+              <div><div class="lbl">Amount to Pay</div><div class="val" id="payAmount">₹0</div></div>
+              <span class="paid-tag">PAID IN FULL</span>
+            </div>
+          </div>
+        </div>
+        <label class="toggle" for="autoWa">
+          <input type="checkbox" id="autoWa" checked>
+          <span>Open WhatsApp bill automatically after saving</span>
+        </label>
+        <div class="actions">
+          <button class="btn btn-gold full" id="saveBtn" type="button">Save Bill</button>
+          <button class="btn btn-wa" id="waBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            Send WhatsApp Bill
+          </button>
+          <button class="btn" id="printBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+            Print Bill
+          </button>
+          <button class="btn full" id="newBtn" type="button">New Bill (Clear)</button>
+        </div>
+      </section>
+
+      <section class="card" id="adminPanel" hidden>
+        <h2>Admin — Items &amp; Prices</h2>
+        <p class="admin-note">Only the admin can change item names and prices. Changes save automatically in this browser.</p>
+        <div class="admin-grid">
+          <div>
+            <h3 style="color:var(--gold);letter-spacing:.1em;font-size:13px;text-transform:uppercase">Labour Charges</h3>
+            <div id="adminLabour"></div>
+            <div class="admin-add">
+              <input id="adminLabourName" type="text" placeholder="New labour item">
+              <input id="adminLabourPrice" type="number" min="0" step="1" placeholder="Price ₹">
+              <button class="btn btn-gold btn-small" type="button" data-admin-add="labour">Add</button>
+            </div>
+          </div>
+          <div>
+            <h3 style="color:var(--gold);letter-spacing:.1em;font-size:13px;text-transform:uppercase">Spare Parts</h3>
+            <div id="adminSpare"></div>
+            <div class="admin-add">
+              <input id="adminSpareName" type="text" placeholder="New spare part">
+              <input id="adminSparePrice" type="number" min="0" step="1" placeholder="Price ₹">
+              <button class="btn btn-gold btn-small" type="button" data-admin-add="spare">Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="admin-foot">
+          <button class="btn btn-small" id="changePassBtn" type="button">Change Admin Password</button>
+          <button class="btn btn-small" id="backupBtn" type="button">Download Backup</button>
+          <button class="btn btn-small" id="restoreBtn" type="button">Restore Backup</button>
+          <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+          <button class="btn btn-small btn-danger" id="resetCatalogBtn" type="button">Reset Default Prices</button>
+          <button class="btn btn-small" id="lockBtn" type="button">Lock Admin</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="preview-wrap">
+      <section class="receipt" aria-label="Bill preview">
+        <p class="r-brand">PETTAKARAN BIKERS</p>
+        <p class="r-sub">Uthangarai</p>
+        <div class="r-meta" id="previewMeta"></div>
+        <div id="previewBody"></div>
+        <p class="r-thanks">Thank You! Visit Again — Pettakaran Bikers</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:4px">
+    <h2>Day Report &amp; Bill History<span class="sub">Bills are saved in this browser. Take a backup from Admin now and then.</span></h2>
+    <div class="hist-tools">
+      <input id="histSearch" type="search" placeholder="Search name, phone, bike number or bill number">
+      <input id="reportDate" type="date" aria-label="Report date">
+    </div>
+    <div class="stats" id="reportStats"></div>
+    <div class="hist" id="historyList"></div>
+  </section>
+</main>
+
+<footer>Pettakaran Bikers, Uthangarai — Thank You! Visit Again</footer>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 id="modalTitle">Admin</h2>
+    <p id="modalText"></p>
+    <div class="field" id="passField1"><label for="pass1" id="pass1Label">Password</label><input id="pass1" type="password" autocomplete="current-password"></div>
+    <div class="field" id="passField2" hidden><label for="pass2">Confirm Password</label><input id="pass2" type="password" autocomplete="new-password"></div>
+    <p class="err" id="modalErr"></p>
+    <div class="row">
+      <button class="btn" id="modalCancel" type="button">Cancel</button>
+      <button class="btn btn-gold" id="modalOk" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="printReceipt"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_CATALOG="pb_catalog_v1", LS_BILLS="pb_bills_v1", LS_HASH="pb_admin_hash_v1", LS_SET="pb_settings_v1";
+  var DEFAULT_CATALOG={
+    labour:[
+      {id:"l1",name:"General Service",price:699},
+      {id:"l2",name:"Oil Change",price:499},
+      {id:"l3",name:"Chain Service",price:199},
+      {id:"l4",name:"Wash",price:99},
+      {id:"l5",name:"Premium Full Care",price:1499},
+      {id:"l6",name:"Puncture",price:100},
+      {id:"l7",name:"Brake Service",price:350}
+    ],
+    spare:[
+      {id:"s1",name:"Engine Oil 1L",price:450},
+      {id:"s2",name:"Oil Filter",price:150},
+      {id:"s3",name:"Air Filter",price:250},
+      {id:"s4",name:"Brake Pads",price:350},
+      {id:"s5",name:"Chain Sprocket Kit",price:1200},
+      {id:"s6",name:"Clutch Cable",price:200},
+      {id:"s7",name:"Bulb / LED",price:250},
+      {id:"s8",name:"Spark Plug",price:180}
+    ]
+  };
+
+  function $(id){return document.getElementById(id)}
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+  function uid(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+  function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):clone(fallback)}catch(e){return clone(fallback)}}
+  function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){toast("Browser storage is full — take a backup from Admin.")}}
+
+  var catalog=load(LS_CATALOG,DEFAULT_CATALOG);
+  if(!catalog.labour||!catalog.spare) catalog=clone(DEFAULT_CATALOG);
+  var bills=load(LS_BILLS,[]);
+  if(!Array.isArray(bills)) bills=[];
+  var settings=load(LS_SET,{autoWa:true});
+  var lines=[];            // {id,section,name,price,qty}
+  var savedBill=null;      // bill object after save / when viewed from history
+  var admin=false;
+  var modalMode=null;      // set | unlock | change
+
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},3400);
+  }
+
+  function totals(){
+    var l=0,s=0;
+    lines.forEach(function(x){ if(x.section==="labour") l+=x.price*x.qty; else s+=x.price*x.qty; });
+    return {labour:l,spare:s,total:l+s};
+  }
+  function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function fmtDate(ts){
+    var d=new Date(ts);
+    return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+" "+
+           d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+  }
+  function phoneDigits(p){
+    var d=String(p||"").replace(/\D/g,"");
+    if(d.length===11&&d.charAt(0)==="0") d=d.slice(1);
+    if(d.length===10) d="91"+d;
+    return d;
+  }
+  function validPhone(p){var d=phoneDigits(p);return d.length===12&&d.indexOf("91")===0}
+
+  /* ---------- Catalog chips ---------- */
+  function renderChips(){
+    ["labour","spare"].forEach(function(sec){
+      var box=$(sec==="labour"?"labourChips":"spareChips");
+      box.innerHTML=catalog[sec].map(function(it){
+        return '<button type="button" class="chip" data-add="'+sec+':'+esc(it.id)+'"><b><span class="plus">+</span> '+esc(it.name)+'</b><span>'+money(it.price)+'</span></button>';
+      }).join("")||'<div class="empty">No items. Admin can add items below.</div>';
+    });
+  }
+
+  /* ---------- Bill lines ---------- */
+  function addLine(sec,name,price,qty){
+    var found=null;
+    lines.forEach(function(x){ if(x.section===sec&&x.name.toLowerCase()===name.toLowerCase()&&x.price===price) found=x; });
+    if(found) found.qty+=qty;
+    else lines.push({id:uid(),section:sec,name:name,price:price,qty:qty});
+    markDirty(); renderAll();
+  }
+  function markDirty(){ if(savedBill) savedBill=null; }
+
+  function renderLines(){
+    ["labour","spare"].forEach(function(sec){
+      var box=$(sec==="labour"?"labourLines":"spareLines");
+      var rows=lines.filter(function(x){return x.section===sec});
+      if(!rows.length){box.innerHTML='<div class="empty">No '+(sec==="labour"?"labour charges":"spare parts")+' added yet.</div>';return}
+      box.innerHTML=rows.map(function(x){
+        var priceCell=admin
+          ? '<input class="line-price" type="number" min="0" step="1" value="'+x.price+'" data-line-price="'+x.id+'" aria-label="Price">'
+          : '<div class="unit">'+money(x.price)+' each</div>';
+        return '<div class="line"><div><div class="nm">'+esc(x.name)+'</div>'+priceCell+'</div>'+
+          '<span class="qty"><button type="button" data-dec="'+x.id+'" aria-label="Reduce quantity">−</button><b>'+x.qty+'</b><button type="button" data-inc="'+x.id+'" aria-label="Increase quantity">+</button></span>'+
+          '<div class="amt">'+money(x.price*x.qty)+'</div>'+
+          '<button type="button" class="rm" data-rm="'+x.id+'" aria-label="Remove item">✕</button></div>';
+      }).join("");
+    });
+  }
+
+  /* ---------- Preview / print / WhatsApp ---------- */
+  function currentBillData(){
+    var t=totals();
+    return {
+      billNo:savedBill?savedBill.billNo:"New Bill",
+      ts:savedBill?savedBill.ts:Date.now(),
+      customer:$("custName").value.trim(),
+      phone:$("custPhone").value.trim(),
+      bike:$("bikeNo").value.trim().toUpperCase(),
+      payment:$("payMethod").value,
+      lines:clone(lines), labourTotal:t.labour, spareTotal:t.spare, total:t.total
+    };
+  }
+  function sectionRows(b,sec){
+    return b.lines.filter(function(x){return x.section===sec});
+  }
+  function receiptHTML(b,cls){
+    var h="";
+    [["labour","Labour Charges"],["spare","Spare Parts"]].forEach(function(pair){
+      var rows=sectionRows(b,pair[0]);
+      if(!rows.length) return;
+      h+="<h3>"+pair[1]+"</h3>"+rows.map(function(x){
+        return '<div class="'+cls+'-row"><span>'+esc(x.name)+' <span class="q">x'+x.qty+" @ "+money(x.price)+'</span></span><b>'+money(x.price*x.qty)+"</b></div>";
+      }).join("");
+    });
+    if(!b.lines.length) h='<div class="r-none">Add labour or spare parts to see the bill here.</div>';
+    h+='<div class="'+cls+'-totals">'+
+       '<div class="'+cls+'-row"><span>Labour Total</span><span>'+money(b.labourTotal)+'</span></div>'+
+       '<div class="'+cls+'-row"><span>Spare Parts Total</span><span>'+money(b.spareTotal)+'</span></div>'+
+       '<div class="'+cls+'-grand"><span>Grand Total</span><span>'+money(b.total)+'</span></div>'+
+       '<div class="'+cls+'-row" style="margin-top:8px"><span>Payment: '+esc(b.payment)+'</span><b>PAID IN FULL</b></div></div>';
+    return h;
+  }
+  function renderPreview(){
+    var b=currentBillData();
+    $("previewMeta").innerHTML=
+      "<div><span>Bill No</span>"+esc(b.billNo)+"</div>"+
+      "<div><span>Date</span>"+esc(fmtDate(b.ts))+"</div>"+
+      "<div><span>Customer</span>"+esc(b.customer||"—")+"</div>"+
+      "<div><span>Bike No</span>"+esc(b.bike||"—")+"</div>"+
+      "<div><span>Phone</span>"+esc(b.phone||"—")+"</div>"+
+      "<div><span>Payment</span>"+esc(b.payment)+" — Paid in Full</div>";
+    $("previewBody").innerHTML=receiptHTML(b,"r");
+    $("payAmount").textContent=money(b.total);
+  }
+  function buildPrint(){
+    var b=currentBillData();
+    $("printReceipt").innerHTML=
+      '<p class="p-brand">PETTAKARAN BIKERS</p><p class="p-sub">Uthangarai</p>'+
+      '<div class="p-meta">'+
+      "<div><span>Bill No</span>"+esc(b.billNo)+"</div>"+
+      "<div><span>Date</span>"+esc(fmtDate(b.ts))+"</div>"+
+      "<div><span>Customer</span>"+esc(b.customer||"—")+"</div>"+
+      "<div><span>Bike No</span>"+esc(b.bike||"—")+"</div>"+
+      "<div><span>Phone</span>"+esc(b.phone||"—")+"</div>"+
+      "<div><span>Payment</span>"+esc(b.payment)+" — Paid in Full</div></div>"+
+      receiptHTML(b,"p")+
+      '<p class="p-thanks">Thank You! Visit Again — Pettakaran Bikers</p>';
+  }
+  function waText(b){
+    var out=[];
+    out.push("*PETTAKARAN BIKERS*");
+    out.push("Uthangarai");
+    out.push("------------------------");
+    out.push("Bill No: "+b.billNo);
+    out.push("Date: "+fmtDate(b.ts));
+    out.push("Customer: "+(b.customer||"-"));
+    if(b.bike) out.push("Bike No: "+b.bike);
+    [["labour","Labour Charges"],["spare","Spare Parts"]].forEach(function(pair){
+      var rows=sectionRows(b,pair[0]);
+      if(!rows.length) return;
+      out.push("------------------------");
+      out.push("*"+pair[1]+"*");
+      rows.forEach(function(x,i){
+        out.push((i+1)+". "+x.name+" x"+x.qty+" @ "+money(x.price)+" = "+money(x.price*x.qty));
+      });
+    });
+    out.push("------------------------");
+    out.push("Labour Total: "+money(b.labourTotal));
+    out.push("Spare Parts Total: "+money(b.spareTotal));
+    out.push("*Grand Total: "+money(b.total)+"*");
+    out.push("Payment: "+b.payment+" - PAID IN FULL");
+    out.push("");
+    out.push("Thank You! Visit Again — Pettakaran Bikers");
+    return out.join("\n");
+  }
+  function openWhatsApp(b){
+    var num=phoneDigits(b.phone);
+    if(!validPhone(b.phone)){toast("Enter a valid 10-digit WhatsApp number.");$("custPhone").focus();return false}
+    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(waText(b)),"_blank");
+    return true;
+  }
+
+  /* ---------- Save bill ---------- */
+  function validateForSave(){
+    if(!$("custName").value.trim()){toast("Enter the customer name.");$("custName").focus();return false}
+    if(!validPhone($("custPhone").value)){toast("Enter a valid 10-digit phone / WhatsApp number.");$("custPhone").focus();return false}
+    if(!lines.length){toast("Add at least one labour charge or spare part.");return false}
+    return true;
+  }
+  function saveBill(){
+    if(savedBill){toast("Bill "+savedBill.billNo+" is already saved.");return savedBill}
+    if(!validateForSave()) return null;
+    var now=new Date(), key=dateKey(now);
+    var count=bills.filter(function(x){return x.dateKey===key}).length+1;
+    var b=currentBillData();
+    b.id=uid(); b.ts=now.getTime(); b.dateKey=key;
+    b.billNo="PB-"+key.replace(/-/g,"")+"-"+String(count).padStart(3,"0");
+    bills.unshift(b); save(LS_BILLS,bills);
+    savedBill=b;
+    renderAll();
+    toast("Bill "+b.billNo+" saved — "+money(b.total)+" paid in full.");
+    return b;
+  }
+
+  /* ---------- History & day report ---------- */
+  function renderHistory(){
+    var q=$("histSearch").value.trim().toLowerCase();
+    var list=bills.filter(function(b){
+      if(!q) return true;
+      return (b.billNo+" "+b.customer+" "+b.phone+" "+b.bike).toLowerCase().indexOf(q)>-1;
+    });
+    $("historyList").innerHTML=list.length?list.map(function(b){
+      return '<div class="hist-item"><div class="info"><b>'+esc(b.billNo)+" — "+esc(b.customer)+"</b>"+
+        "<div>"+esc(fmtDate(b.ts))+" • "+esc(b.phone)+(b.bike?" • "+esc(b.bike):"")+" • "+esc(b.payment)+" • Paid in Full</div></div>"+
+        '<div class="total">'+money(b.total)+"</div>"+
+        '<button type="button" class="btn btn-small" data-view="'+b.id+'">View</button>'+
+        '<button type="button" class="btn btn-small btn-wa" data-wa="'+b.id+'">WhatsApp</button>'+
+        '<button type="button" class="btn btn-small" data-print="'+b.id+'">Print</button>'+
+        (admin?'<button type="button" class="btn btn-small btn-danger" data-del="'+b.id+'">Delete</button>':"")+
+        "</div>";
+    }).join(""):'<div class="empty">No bills found.</div>';
+  }
+  function renderReport(){
+    var key=$("reportDate").value||dateKey(new Date());
+    var day=bills.filter(function(b){return b.dateKey===key});
+    var total=0,lab=0,spa=0,byPay={};
+    day.forEach(function(b){total+=b.total;lab+=b.labourTotal;spa+=b.spareTotal;byPay[b.payment]=(byPay[b.payment]||0)+b.total});
+    var payLine=Object.keys(byPay).length?Object.keys(byPay).map(function(k){return k+" "+money(byPay[k])}).join(" • "):"No payments";
+    $("reportStats").innerHTML=
+      '<div class="stat"><span>Bills</span><b>'+day.length+"</b></div>"+
+      '<div class="stat"><span>Collected (Full Payment)</span><b>'+money(total)+"</b></div>"+
+      '<div class="stat"><span>Labour / Spare</span><b style="font-size:17px">'+money(lab)+" / "+money(spa)+"</b></div>"+
+      '<div class="stat"><span>Payment Split</span><b style="font-size:15px">'+esc(payLine)+"</b></div>";
+  }
+  function loadBillIntoForm(b){
+    $("custName").value=b.customer; $("custPhone").value=b.phone; $("bikeNo").value=b.bike||"";
+    $("payMethod").value=b.payment; lines=clone(b.lines); savedBill=b;
+    renderAll(); window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* ---------- Admin ---------- */
+  function hashPassword(pw){
+    function fallback(){
+      var h1=0x811c9dc5,h2=0x01000193;
+      for(var i=0;i<pw.length;i++){h1^=pw.charCodeAt(i);h1=Math.imul(h1,0x01000193);h2=Math.imul(h2^pw.charCodeAt(i),0x85ebca6b)}
+      return Promise.resolve("f:"+(h1>>>0).toString(16)+":"+(h2>>>0).toString(16));
+    }
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode("pettakaran:"+pw)).then(function(buf){
+        return "s:"+Array.prototype.map.call(new Uint8Array(buf),function(x){return x.toString(16).padStart(2,"0")}).join("");
+      }).catch(fallback);
+    }
+    return fallback();
+  }
+  function openModal(mode){
+    modalMode=mode;
+    $("modalErr").textContent=""; $("pass1").value=""; $("pass2").value="";
+    if(mode==="set"){
+      $("modalTitle").textContent="Set Admin Password";
+      $("modalText").textContent="First time setup. This password protects item and price changes. Keep it safe — it is stored only in this browser.";
+      $("pass1Label").textContent="New Password"; $("passField2").hidden=false; $("modalOk").textContent="Set Password";
+    }else if(mode==="change"){
+      $("modalTitle").textContent="Change Admin Password";
+      $("modalText").textContent="Enter a new admin password.";
+      $("pass1Label").textContent="New Password"; $("passField2").hidden=false; $("modalOk").textContent="Change Password";
+    }else{
+      $("modalTitle").textContent="Admin Unlock";
+      $("modalText").textContent="Enter the admin password to edit items and prices.";
+      $("pass1Label").textContent="Password"; $("passField2").hidden=true; $("modalOk").textContent="Unlock";
+    }
+    $("modalBg").classList.add("open");
+    setTimeout(function(){$("pass1").focus()},60);
+  }
+  function closeModal(){$("modalBg").classList.remove("open");modalMode=null}
+  function setAdmin(on){
+    admin=on;
+    $("adminPanel").hidden=!on;
+    $("adminBtnText").textContent=on?"Admin Unlocked":"Admin Lock";
+    if(on) renderAdmin();
+    renderLines(); renderHistory();
+  }
+  function renderAdmin(){
+    ["labour","spare"].forEach(function(sec){
+      var box=$(sec==="labour"?"adminLabour":"adminSpare");
+      box.innerHTML=catalog[sec].map(function(it){
+        return '<div class="admin-item">'+
+          '<input type="text" value="'+esc(it.name)+'" data-admin-name="'+sec+":"+esc(it.id)+'" aria-label="Item name">'+
+          '<input type="number" min="0" step="1" value="'+it.price+'" data-admin-price="'+sec+":"+esc(it.id)+'" aria-label="Item price">'+
+          '<button type="button" class="rm" data-admin-del="'+sec+":"+esc(it.id)+'" aria-label="Delete item">✕</button></div>';
+      }).join("")||'<div class="empty">No items.</div>';
+    });
+  }
+  function findCatalog(sec,id){
+    var found=null; catalog[sec].forEach(function(it){if(it.id===id)found=it}); return found;
+  }
+
+  function renderAll(){renderChips();renderLines();renderPreview();renderHistory();renderReport();if(admin)renderAdmin()}
+
+  /* ---------- Events ---------- */
+  document.addEventListener("click",function(e){
+    var el=e.target.closest("[data-add],[data-inc],[data-dec],[data-rm],[data-custom],[data-view],[data-wa],[data-print],[data-del],[data-admin-add],[data-admin-del]");
+    if(!el) return;
+    var v;
+    if(el.hasAttribute("data-add")){
+      v=el.getAttribute("data-add").split(":");
+      var it=findCatalog(v[0],v[1]);
+      if(it) addLine(v[0],it.name,it.price,1);
+    }else if(el.hasAttribute("data-inc")||el.hasAttribute("data-dec")||el.hasAttribute("data-rm")){
+      var id=el.getAttribute("data-inc")||el.getAttribute("data-dec")||el.getAttribute("data-rm");
+      lines=lines.filter(function(x){
+        if(x.id!==id) return true;
+        if(el.hasAttribute("data-rm")) return false;
+        x.qty+=el.hasAttribute("data-inc")?1:-1;
+        return x.qty>0;
+      });
+      markDirty(); renderAll();
+    }else if(el.hasAttribute("data-custom")){
+      var sec=el.getAttribute("data-custom");
+      var name=$(sec+"CustomName").value.trim();
+      var price=parseFloat($(sec+"CustomPrice").value);
+      var qty=parseInt($(sec+"CustomQty").value,10)||1;
+      if(!name){toast("Type the custom item name.");$(sec+"CustomName").focus();return}
+      if(isNaN(price)||price<0){toast("Enter a valid price.");$(sec+"CustomPrice").focus();return}
+      addLine(sec,name,Math.round(price),Math.max(1,qty));
+      $(sec+"CustomName").value="";$(sec+"CustomPrice").value="";$(sec+"CustomQty").value="1";
+    }else if(el.hasAttribute("data-view")){
+      var b1=bills.filter(function(x){return x.id===el.getAttribute("data-view")})[0];
+      if(b1) loadBillIntoForm(b1);
+    }else if(el.hasAttribute("data-wa")){
+      var b2=bills.filter(function(x){return x.id===el.getAttribute("data-wa")})[0];
+      if(b2) openWhatsApp(b2);
+    }else if(el.hasAttribute("data-print")){
+      var b3=bills.filter(function(x){return x.id===el.getAttribute("data-print")})[0];
+      if(b3){loadBillIntoForm(b3);setTimeout(function(){buildPrint();window.print()},250)}
+    }else if(el.hasAttribute("data-del")){
+      if(!admin){toast("Unlock Admin to delete a bill.");return}
+      var delId=el.getAttribute("data-del");
+      bills=bills.filter(function(x){return x.id!==delId});
+      if(savedBill&&savedBill.id===delId) savedBill=null;
+      save(LS_BILLS,bills); renderAll(); toast("Bill deleted.");
+    }else if(el.hasAttribute("data-admin-add")){
+      if(!admin) return;
+      var asec=el.getAttribute("data-admin-add");
+      var aname=$("admin"+(asec==="labour"?"Labour":"Spare")+"Name").value.trim();
+      var aprice=parseFloat($("admin"+(asec==="labour"?"Labour":"Spare")+"Price").value);
+      if(!aname||isNaN(aprice)||aprice<0){toast("Enter item name and price.");return}
+      catalog[asec].push({id:uid(),name:aname,price:Math.round(aprice)});
+      save(LS_CATALOG,catalog);
+      $("admin"+(asec==="labour"?"Labour":"Spare")+"Name").value="";
+      $("admin"+(asec==="labour"?"Labour":"Spare")+"Price").value="";
+      renderAll(); toast("Item added: "+aname);
+    }else if(el.hasAttribute("data-admin-del")){
+      if(!admin) return;
+      v=el.getAttribute("data-admin-del").split(":");
+      catalog[v[0]]=catalog[v[0]].filter(function(x){return x.id!==v[1]});
+      save(LS_CATALOG,catalog); renderAll(); toast("Item removed.");
+    }
+  });
+
+  document.addEventListener("change",function(e){
+    var el=e.target;
+    if(el.hasAttribute&&el.hasAttribute("data-admin-name")){
+      var v=el.getAttribute("data-admin-name").split(":");
+      var it=findCatalog(v[0],v[1]);
+      if(it&&el.value.trim()){it.name=el.value.trim();save(LS_CATALOG,catalog);renderChips();toast("Item name saved.")}
+    }
+    if(el.hasAttribute&&el.hasAttribute("data-admin-price")){
+      var v2=el.getAttribute("data-admin-price").split(":");
+      var it2=findCatalog(v2[0],v2[1]);
+      var p=parseFloat(el.value);
+      if(it2&&!isNaN(p)&&p>=0){it2.price=Math.round(p);save(LS_CATALOG,catalog);renderChips();toast("Price saved: "+it2.name+" "+money(it2.price))}
+    }
+    if(el.hasAttribute&&el.hasAttribute("data-line-price")){
+      if(!admin) return;
+      var lp=parseFloat(el.value);
+      lines.forEach(function(x){if(x.id===el.getAttribute("data-line-price")&&!isNaN(lp)&&lp>=0)x.price=Math.round(lp)});
+      markDirty(); renderAll();
+    }
+  });
+
+  ["custName","custPhone","bikeNo","payMethod"].forEach(function(id){
+    $(id).addEventListener("input",function(){markDirty();renderPreview()});
+    $(id).addEventListener("change",function(){renderPreview()});
+  });
+  $("histSearch").addEventListener("input",renderHistory);
+  $("reportDate").addEventListener("change",renderReport);
+  $("autoWa").addEventListener("change",function(){
+    settings.autoWa=$("autoWa").checked; save(LS_SET,settings);
+  });
+
+  $("saveBtn").addEventListener("click",function(){
+    var b=saveBill();
+    if(b&&$("autoWa").checked) openWhatsApp(b);
+  });
+  $("waBtn").addEventListener("click",function(){
+    var b=savedBill||saveBill();
+    if(b) openWhatsApp(b);
+  });
+  $("printBtn").addEventListener("click",function(){
+    if(!lines.length){toast("Add at least one item before printing.");return}
+    buildPrint(); window.print();
+  });
+  window.addEventListener("beforeprint",buildPrint);
+  $("newBtn").addEventListener("click",function(){
+    lines=[];savedBill=null;
+    $("custName").value="";$("custPhone").value="";$("bikeNo").value="";$("payMethod").value="Cash";
+    renderAll();$("custName").focus();toast("New bill ready.");
+  });
+
+  $("adminBtn").addEventListener("click",function(){
+    if(admin){$("adminPanel").scrollIntoView({behavior:"smooth"});return}
+    var hash=null; try{hash=localStorage.getItem(LS_HASH)}catch(e){}
+    openModal(hash?"unlock":"set");
+  });
+  $("lockBtn").addEventListener("click",function(){setAdmin(false);toast("Admin locked.")});
+  $("changePassBtn").addEventListener("click",function(){if(admin)openModal("change")});
+  $("modalCancel").addEventListener("click",closeModal);
+  $("modalBg").addEventListener("click",function(e){if(e.target===$("modalBg"))closeModal()});
+  $("modalOk").addEventListener("click",function(){
+    var p1=$("pass1").value,p2=$("pass2").value;
+    if(modalMode==="set"||modalMode==="change"){
+      if(p1.length<4){$("modalErr").textContent="Password must be at least 4 characters.";return}
+      if(p1!==p2){$("modalErr").textContent="Passwords do not match.";return}
+      var wasChange=modalMode==="change";
+      hashPassword(p1).then(function(h){
+        try{localStorage.setItem(LS_HASH,h)}catch(e){}
+        closeModal(); setAdmin(true);
+        toast(wasChange?"Admin password changed.":"Admin password set. Admin unlocked.");
+      });
+    }else if(modalMode==="unlock"){
+      hashPassword(p1).then(function(h){
+        var stored=null; try{stored=localStorage.getItem(LS_HASH)}catch(e){}
+        if(h===stored){closeModal();setAdmin(true);toast("Admin unlocked.")}
+        else $("modalErr").textContent="Wrong password. Try again.";
+      });
+    }
+  });
+  ["pass1","pass2"].forEach(function(id){
+    $(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("modalOk").click()});
+  });
+
+  $("resetCatalogBtn").addEventListener("click",function(){
+    if(!admin) return;
+    catalog=clone(DEFAULT_CATALOG); save(LS_CATALOG,catalog); renderAll();
+    toast("Default items and prices restored.");
+  });
+  $("backupBtn").addEventListener("click",function(){
+    var data={catalog:catalog,bills:bills,settings:settings,exportedAt:new Date().toISOString()};
+    downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"pettakaran-billing-backup.json");
+    toast("Backup downloaded.");
+  });
+  $("restoreBtn").addEventListener("click",function(){$("restoreFile").click()});
+  $("restoreFile").addEventListener("change",function(){
+    var f=$("restoreFile").files[0]; if(!f) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(reader.result);
+        if(data.catalog&&data.catalog.labour&&data.catalog.spare){catalog=data.catalog;save(LS_CATALOG,catalog)}
+        if(Array.isArray(data.bills)){bills=data.bills;save(LS_BILLS,bills)}
+        renderAll(); toast("Backup restored.");
+      }catch(e){toast("That backup file could not be read.")}
+    };
+    reader.readAsText(f);
+    $("restoreFile").value="";
+  });
+
+  function downloadBlob(blob,filename){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+  }
+  $("downloadBtn").addEventListener("click",function(){
+    var cloneEl=document.documentElement.cloneNode(true);
+    ["labourChips","spareChips","labourLines","spareLines","previewMeta","previewBody",
+     "historyList","reportStats","adminLabour","adminSpare","printReceipt"].forEach(function(id){
+      var n=cloneEl.querySelector("#"+id); if(n) n.innerHTML="";
+    });
+    cloneEl.querySelectorAll("input").forEach(function(inp){
+      inp.removeAttribute("value");
+      if(inp.type==="checkbox") inp.setAttribute("checked","");
+    });
+    var panel=cloneEl.querySelector("#adminPanel"); if(panel) panel.setAttribute("hidden","");
+    var btnText=cloneEl.querySelector("#adminBtnText"); if(btnText) btnText.textContent="Admin Lock";
+    var toastEl=cloneEl.querySelector("#toast"); if(toastEl){toastEl.textContent="";toastEl.removeAttribute("class")}
+    var modal=cloneEl.querySelector("#modalBg"); if(modal) modal.setAttribute("class","modal-bg");
+    var html="<!doctype html>\n"+cloneEl.outerHTML;
+    downloadBlob(new Blob([html],{type:"text/html"}),"index.html");
+    toast("index.html downloaded — upload this file to GitHub for Vercel.");
+  });
+
+  /* ---------- Init ---------- */
+  $("autoWa").checked=settings.autoWa!==false;
+  $("reportDate").value=dateKey(new Date());
+  renderAll();
+})();
+</script>
+</body>
+</html>
