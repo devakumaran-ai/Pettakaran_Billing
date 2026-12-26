@@ -924,7 +924,7 @@
   renderProducts();
 
   // ---------- Cart ----------
-  var cart = {}; // id -> quantity (this visit only)
+  var cart = {}; try { cart = JSON.parse(localStorage.getItem("pettakaranCart") || "{}") || {}; } catch(e) { cart = {}; }
   var drawer = document.getElementById("cartDrawer");
   var overlay = document.getElementById("overlay");
   var cartItems = document.getElementById("cartItems");
@@ -951,6 +951,7 @@
   }
 
   function renderCart() {
+    try { localStorage.setItem("pettakaranCart", JSON.stringify(cart)); } catch(e) {}
     var count = cartCount();
     Array.prototype.forEach.call(document.querySelectorAll("[data-cart-count]"), function (el) {
       el.textContent = count;
