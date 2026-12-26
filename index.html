@@ -31,6 +31,9 @@
   .brand{flex:1;min-width:220px}
   .brand h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,4vw,32px);letter-spacing:.14em;color:var(--gold2);font-weight:700}
   .brand p{margin:2px 0 0;color:var(--muted);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .brand .shop-wa{margin-top:6px;letter-spacing:.04em;text-transform:none;font-size:14px}
+  .brand .shop-wa a{color:var(--green);font-weight:800;text-decoration:none}
+  .brand .shop-wa a:hover{text-decoration:underline}
   .head-actions{display:flex;gap:10px;flex-wrap:wrap}
 
   .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
@@ -91,7 +94,9 @@
   @media(max-width:900px){.preview-wrap{position:static}}
   .receipt{background:linear-gradient(180deg,#171713,#101010);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:22px 20px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
   .receipt .r-brand{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.16em;color:var(--gold2);margin:0}
-  .receipt .r-sub{text-align:center;color:var(--muted);letter-spacing:.3em;font-size:11px;text-transform:uppercase;margin:4px 0 16px}
+  .receipt .r-sub{text-align:center;color:var(--muted);letter-spacing:.3em;font-size:11px;text-transform:uppercase;margin:4px 0 4px}
+  .receipt .r-contact{text-align:center;color:var(--gold2);font-size:14px;font-weight:700;margin:0 0 16px}
+  .receipt .r-contact a{color:inherit;text-decoration:none}
   .r-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;border-top:1px dashed var(--gold-dim);border-bottom:1px dashed var(--gold-dim);padding:12px 0}
   .r-meta div span{color:var(--muted);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
   .r-sec{margin-top:14px}
@@ -147,7 +152,8 @@
     header,main,footer,#toast,.modal-bg{display:none!important}
     #printReceipt{display:block;font-family:Georgia,"Times New Roman",serif;color:#000;max-width:640px;margin:0 auto;padding:28px 22px}
     #printReceipt .p-brand{text-align:center;font-size:27px;letter-spacing:.16em;margin:0}
-    #printReceipt .p-sub{text-align:center;letter-spacing:.32em;font-size:11px;text-transform:uppercase;margin:5px 0 18px}
+    #printReceipt .p-sub{text-align:center;letter-spacing:.32em;font-size:11px;text-transform:uppercase;margin:5px 0 4px}
+    #printReceipt .p-contact{text-align:center;font-size:14px;font-weight:700;margin:0 0 18px;font-family:Arial,sans-serif}
     #printReceipt .p-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;font-size:14px;border-top:1px dashed #000;border-bottom:1px dashed #000;padding:12px 0;font-family:Arial,sans-serif}
     #printReceipt .p-meta span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#444}
     #printReceipt h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:18px 0 8px}
@@ -165,6 +171,7 @@
     <div class="brand">
       <h1>PETTAKARAN BIKERS</h1>
       <p>Uthangarai &bull; Billing</p>
+      <p class="shop-wa">Shop WhatsApp: <a href="https://wa.me/919886271319" target="_blank" rel="noopener">9886271319</a></p>
     </div>
     <div class="head-actions">
       <button class="btn" id="downloadBtn" type="button" title="Download this page as index.html for Vercel">
@@ -290,6 +297,7 @@
       <section class="receipt" aria-label="Bill preview">
         <p class="r-brand">PETTAKARAN BIKERS</p>
         <p class="r-sub">Uthangarai</p>
+        <p class="r-contact">WhatsApp: <a href="https://wa.me/919886271319" target="_blank" rel="noopener">9886271319</a></p>
         <div class="r-meta" id="previewMeta"></div>
         <div id="previewBody"></div>
         <p class="r-thanks">Thank You! Visit Again — Pettakaran Bikers</p>
@@ -330,6 +338,7 @@
 <script>
 (function(){
   "use strict";
+  var SHOP_WHATSAPP="9886271319";
   var LS_CATALOG="pb_catalog_v1", LS_BILLS="pb_bills_v1", LS_HASH="pb_admin_hash_v1", LS_SET="pb_settings_v1";
   var DEFAULT_CATALOG={
     labour:[
@@ -481,7 +490,7 @@
   function buildPrint(){
     var b=currentBillData();
     $("printReceipt").innerHTML=
-      '<p class="p-brand">PETTAKARAN BIKERS</p><p class="p-sub">Uthangarai</p>'+
+      '<p class="p-brand">PETTAKARAN BIKERS</p><p class="p-sub">Uthangarai</p><p class="p-contact">WhatsApp: '+SHOP_WHATSAPP+'</p>'+
       '<div class="p-meta">'+
       "<div><span>Bill No</span>"+esc(b.billNo)+"</div>"+
       "<div><span>Date</span>"+esc(fmtDate(b.ts))+"</div>"+
@@ -496,6 +505,7 @@
     var out=[];
     out.push("*PETTAKARAN BIKERS*");
     out.push("Uthangarai");
+    out.push("WhatsApp: "+SHOP_WHATSAPP);
     out.push("------------------------");
     out.push("Bill No: "+b.billNo);
     out.push("Date: "+fmtDate(b.ts));
