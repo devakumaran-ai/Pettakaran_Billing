@@ -113,6 +113,9 @@
   }
   .btn-gold{background:linear-gradient(100deg,var(--gold-deep),var(--gold) 45%,var(--gold-hi)); color:#171204; box-shadow:0 10px 30px rgba(212,175,55,.28)}
   .btn-ghost{border-color:rgba(212,175,55,.5); color:var(--gold-hi); background:rgba(5,5,5,.45)}
+  .btn-wa{background:linear-gradient(100deg,#0f7a3d,#25d366); color:#04150a; box-shadow:0 10px 30px rgba(37,211,102,.22)}
+  .btn[aria-disabled="true"]{opacity:.45; pointer-events:none}
+  .center-cta{display:flex; justify-content:center; margin-top:36px}
   .btn:hover{transform:translateY(-2px)}
   .hero-points{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:38px; color:var(--muted); font-weight:700; font-size:.92rem}
   .hero-points span{display:inline-flex; align-items:center; gap:9px}
@@ -186,6 +189,7 @@
   .product-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; padding-top:2px}
   .add-btn,.buy-btn{
     border-radius:999px; padding:11px 8px; font-weight:900; font-size:.86rem; min-height:48px;
+    display:inline-flex; align-items:center; justify-content:center; text-align:center; text-decoration:none;
   }
   .add-btn{background:rgba(46,123,255,.12); border:1px solid rgba(109,179,255,.5); color:var(--blue-hi)}
   .buy-btn{background:linear-gradient(100deg,var(--gold-deep),var(--gold) 45%,var(--gold-hi)); border:1px solid var(--gold); color:#171204}
@@ -245,6 +249,7 @@
   .total-amt{font-family:"Cinzel",serif; font-size:clamp(2.6rem,7vw,3.6rem); font-weight:800; margin:8px 0 2px}
   .total-save{color:var(--blue-hi); font-weight:800; min-height:1.6em}
   .total-note{color:var(--dim); font-size:.88rem; margin-top:14px}
+  .total-panel .btn{margin-top:20px; width:100%}
   .picked{color:var(--muted); font-size:.92rem; min-height:1.6em; margin-top:6px}
 
   /* Split feature */
@@ -294,6 +299,15 @@
   .fact small{letter-spacing:.22em; text-transform:uppercase; font-size:.66rem; font-weight:800; color:var(--gold)}
   .fact b{display:block; margin-top:6px; font-size:1.02rem}
   .fact p{margin:4px 0 0; color:var(--muted); font-size:.9rem}
+  .contact-strip{
+    margin-top:28px; border:1px solid rgba(37,211,102,.4); border-radius:16px; padding:20px;
+    background:linear-gradient(180deg,rgba(37,211,102,.08),var(--panel));
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .contact-strip small{letter-spacing:.22em; text-transform:uppercase; font-size:.66rem; font-weight:800; color:#4be38a; display:block}
+  .contact-strip .number{font-size:1.5rem; font-weight:900; color:var(--text); text-decoration:none; letter-spacing:.02em; line-height:1.25}
+  .contact-strip p{margin:2px 0 0; color:var(--muted); font-size:.9rem}
+  .club-price .btn{margin-top:20px; width:100%}
 
   footer{border-top:1px solid var(--line-soft); background:var(--bg2); padding:44px 0 30px; text-align:center}
   footer .flogo{width:104px; margin:0 auto 18px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000}
@@ -301,6 +315,9 @@
   footer .fname{font-family:"Cinzel",serif; letter-spacing:.24em; font-weight:700; font-size:1.05rem}
   footer .ftag{letter-spacing:.34em; font-size:.7rem; color:var(--gold); text-transform:uppercase; margin-top:8px; font-weight:700}
   footer p{color:var(--dim); font-size:.88rem; margin:16px auto 0; max-width:560px}
+  footer .fphone{margin-top:18px; font-weight:800; color:var(--muted)}
+  footer .fphone a{color:#4be38a; text-decoration:none; white-space:nowrap}
+  footer .fphone a.call{color:var(--gold-hi)}
 
   /* Mobile bottom bar */
   .bottom-bar{
@@ -350,6 +367,7 @@
   .grand-row .grand{font-size:1.55rem; color:var(--gold-hi)}
   .drawer-foot p{color:var(--dim); font-size:.86rem; margin:8px 0 14px}
   .drawer-foot .btn{width:100%}
+  .drawer-foot .btn + .btn{margin-top:10px}
   .copy-status{min-height:1.5em; color:var(--blue-hi); font-weight:800; font-size:.88rem; text-align:center; margin-top:10px}
   .modal{
     position:fixed; z-index:95; inset:0; display:none; place-items:center; padding:18px;
@@ -456,6 +474,7 @@
         <p class="sub">Premium bike service and accessories for the riders of Uthangarai. No need to travel to another town — a complete riding experience, clear prices and the right diagnosis, right here at home.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#products">Shop Products</a>
+          <a class="btn btn-wa" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20book%20a%20bike%20service.%20Please%20share%20the%20available%20slot." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Book on WhatsApp</a>
           <a class="btn btn-ghost" href="#services">Services &amp; Prices</a>
         </div>
         <div class="hero-points">
@@ -509,7 +528,7 @@
         <b>No products found</b>
         Try a different search or category.
       </div>
-      <p class="shop-note">Opening display prices. Model, size and stock will be confirmed at the shop before billing. Payment is collected at the shop only. The star row marks a Pettakaran Pick — our own recommendation for riders.</p>
+      <p class="shop-note">Opening display prices. Model, size and stock will be confirmed at the shop before billing. Payment is collected at the shop only. Tap Buy Now or check out from your cart and your order opens in WhatsApp to <b>+91 98862 71319</b>. The star row marks a Pettakaran Pick — our own recommendation for riders.</p>
     </div>
   </section>
 
@@ -565,6 +584,9 @@
           <div class="price"><b>₹1,499</b><small>Full package</small></div>
         </article>
       </div>
+      <div class="center-cta">
+        <a class="btn btn-wa" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20book%20a%20bike%20service.%20Please%20share%20the%20available%20slot." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Book a Service on WhatsApp</a>
+      </div>
     </div>
   </section>
 
@@ -603,6 +625,7 @@
           <div class="picked" id="bundlePicked">Oil Change + Chain Care + Wash</div>
           <div class="total-save" id="bundleSave">Separately ₹997 · You save ₹200</div>
           <p class="total-note">Payment is collected at the shop. The final price is confirmed based on your bike model and oil grade.</p>
+          <a class="btn btn-wa" id="bundleWhatsApp" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20book%20a%20bike%20service.%20Please%20share%20the%20available%20slot." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Book This Bundle on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -671,6 +694,7 @@
             <div><span>General Service</span><span>₹699 → <span class="club-amt">₹629</span></span></div>
             <div><span>Premium Full Care</span><span>₹1,499 → <span class="club-amt">₹1,399</span></span></div>
           </div>
+          <a class="btn btn-wa" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20join%20the%20Pettakaran%20Club%20(%E2%82%B9299%20for%203%20months)." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Join on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -685,7 +709,15 @@
       <div>
         <span class="kicker">Opening Soon</span>
         <h2 style="margin-top:16px">See you soon in <span class="gold-text">Uthangarai</span></h2>
-        <p class="lead">The shop location, opening date and phone number will be updated on this page as soon as they are confirmed. Until then, keep your bike ready.</p>
+        <p class="lead">The shop location and opening date will be updated on this page as soon as they are confirmed. To book a service or order a product, message or call us on WhatsApp.</p>
+        <div class="contact-strip">
+          <div>
+            <small>WhatsApp / Call</small>
+            <a class="number" href="tel:+919886271319">+91 98862 71319</a>
+            <p>Service booking, product orders and price enquiries.</p>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20book%20a%20bike%20service.%20Please%20share%20the%20available%20slot." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Chat on WhatsApp</a>
+        </div>
         <div class="facts">
           <div class="fact"><small>Location</small><b>Uthangarai</b><p>Krishnagiri district — the exact spot will be announced before opening.</p></div>
           <div class="fact"><small>Payment</small><b>Pay at the Shop</b><p>Payment only after the work is done. No advance-payment drama.</p></div>
@@ -693,8 +725,9 @@
           <div class="fact"><small>For</small><b>Every Rider</b><p>From daily commuters to sports bikes, everyone is welcome.</p></div>
         </div>
         <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20book%20a%20bike%20service.%20Please%20share%20the%20available%20slot." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Book on WhatsApp</a>
           <a class="btn btn-gold" href="#products">Shop Products</a>
-          <a class="btn btn-ghost" href="#services">View Price Board</a>
+          <a class="btn btn-ghost" href="tel:+919886271319">Call +91 98862 71319</a>
         </div>
       </div>
     </div>
@@ -708,11 +741,13 @@
     <div class="fname gold-text">PETTAKARAN BIKERS</div>
     <div class="ftag">Luxury · Performance · Legacy</div>
     <p>Uthangarai's own premium pit shop. Opening prices shown — the final price is confirmed at the shop based on your bike model.</p>
+    <p class="fphone">WhatsApp / Call: <a href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20order%20a%20product.%20Please%20help%20me." target="_blank" rel="noopener">+91 98862 71319</a> · <a class="call" href="tel:+919886271319">Call now</a></p>
   </div>
 </footer>
 
 <div class="bottom-bar">
-  <a class="btn btn-gold" href="#products">Shop Products</a>
+  <a class="btn btn-gold" href="#products">Shop</a>
+  <a class="btn btn-wa" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20book%20a%20bike%20service.%20Please%20share%20the%20available%20slot." target="_blank" rel="noopener" aria-label="Book on WhatsApp, +91 98862 71319"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>WhatsApp</a>
   <button type="button" class="btn btn-ghost" data-open-cart>Cart · <span data-cart-count>0</span></button>
 </div>
 
@@ -722,15 +757,16 @@
   <div class="drawer-head">
     <div>
       <h3>Your Cart</h3>
-      <small>Order at the shop · Pay at the shop</small>
+      <small>Order on WhatsApp · Pay at the shop</small>
     </div>
     <button type="button" class="icon-btn" id="closeCart" aria-label="Close cart">×</button>
   </div>
   <div class="cart-items" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="grand-row"><span>Total</span><span class="grand" id="cartTotal">₹0</span></div>
-    <p>Copy your order and show it at the shop. Model, size and stock will be confirmed before billing.</p>
-    <button type="button" class="btn btn-gold" id="copyOrder">Copy Order</button>
+    <p>Send your order to our WhatsApp, +91 98862 71319. Model, size and stock will be confirmed before billing.</p>
+    <a class="btn btn-wa" id="whatsappOrder" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20order%20a%20product.%20Please%20help%20me." target="_blank" rel="noopener" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.2 2.3-2.8 2C10.7 15.7 8.3 13.3 7.5 8.8c-.3-1.6.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>Order on WhatsApp</a>
+    <button type="button" class="btn btn-ghost" id="copyOrder">Copy Order</button>
     <div class="copy-status" id="copyStatus" aria-live="polite"></div>
   </div>
 </aside>
@@ -751,7 +787,7 @@
       </div>
       <div class="product-actions" style="margin-top:18px">
         <button type="button" class="add-btn" id="modalAdd">Add to Cart</button>
-        <button type="button" class="buy-btn" id="modalBuy">Buy Now</button>
+        <a class="buy-btn" id="modalBuy" href="https://wa.me/919886271319?text=Hello%20Pettakaran%20Bikers%2C%20I%20want%20to%20order%20a%20product.%20Please%20help%20me." target="_blank" rel="noopener">Buy Now</a>
       </div>
     </div>
   </div>
@@ -761,6 +797,17 @@
 
 <script>
   function fmt(n) { return "₹" + n.toLocaleString("en-IN"); }
+
+  // Shop WhatsApp: +91 98862 71319
+  var WA_NUMBER = "919886271319";
+  function waLink(text) {
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+  function productOrderText(p) {
+    return "Hello Pettakaran Bikers, I want to order this product:\n\n" +
+      p.name + " — " + fmt(p.price) + "\n\n" +
+      "Please confirm availability. Payment at the shop.";
+  }
 
   // Marquee content (duplicated for a seamless loop)
   (function () {
@@ -841,7 +888,7 @@
         '<div class="price-row"><span class="amount">' + fmt(p.price) + '</span><span class="pay-note">Pay at the shop</span></div>' +
         '<div class="product-actions">' +
           '<button type="button" class="add-btn" data-add="' + p.id + '">Add to Cart</button>' +
-          '<button type="button" class="buy-btn" data-buy="' + p.id + '">Buy Now</button>' +
+          '<a class="buy-btn" href="' + waLink(productOrderText(p)) + '" target="_blank" rel="noopener" aria-label="Buy ' + p.name + ' on WhatsApp">Buy Now</a>' +
         "</div>" +
       "</div>" +
     "</article>";
@@ -933,6 +980,20 @@
       }).join("");
     }
     cartTotal.textContent = fmt(cartSum());
+    var waBtn = document.getElementById("whatsappOrder");
+    if (ids.length) {
+      var lines = ["Hello Pettakaran Bikers, I want to order these products:", ""];
+      ids.forEach(function (id) {
+        var p = productById(id);
+        lines.push(p.name + " x " + cart[id] + " = " + fmt(p.price * cart[id]));
+      });
+      lines.push("", "Total: " + fmt(cartSum()), "Please confirm availability. Payment at the shop.");
+      waBtn.href = waLink(lines.join("\n"));
+      waBtn.removeAttribute("aria-disabled");
+    } else {
+      waBtn.href = waLink("Hello Pettakaran Bikers, I want to order a product. Please help me.");
+      waBtn.setAttribute("aria-disabled", "true");
+    }
   }
 
   function addToCart(id, openDrawer) {
@@ -987,7 +1048,7 @@
     });
     lines.push("", "Total: " + fmt(cartSum()), "Payment at the shop.");
     var text = lines.join("\n");
-    function done() { copyStatus.textContent = "Order copied. Show it at the shop."; }
+    function done() { copyStatus.textContent = "Order copied. Send it to +91 98862 71319 or show it at the shop."; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
     } else {
@@ -1023,6 +1084,7 @@
       return "<li>" + f + "</li>";
     }).join("");
     document.getElementById("modalPrice").textContent = fmt(p.price);
+    document.getElementById("modalBuy").href = waLink(productOrderText(p));
     modal.classList.add("open");
     overlay.classList.add("open");
   }
@@ -1035,9 +1097,6 @@
   document.getElementById("modalAdd").addEventListener("click", function () {
     if (modalId) { addToCart(modalId, false); closeModal(); }
   });
-  document.getElementById("modalBuy").addEventListener("click", function () {
-    if (modalId) { closeModal(); addToCart(modalId, true); }
-  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { closeCart(); closeModal(); }
   });
@@ -1045,9 +1104,7 @@
   grid.addEventListener("click", function (e) {
     var view = e.target.closest("[data-view]");
     var add = e.target.closest("[data-add]");
-    var buy = e.target.closest("[data-buy]");
     if (add) addToCart(add.getAttribute("data-add"), false);
-    else if (buy) addToCart(buy.getAttribute("data-buy"), true);
     else if (view) openModal(view.getAttribute("data-view"));
   });
 
@@ -1084,6 +1141,16 @@
         saveEl.textContent = "Add an oil change and the add-on prices drop";
       } else {
         saveEl.textContent = "";
+      }
+      var waBtn = document.getElementById("bundleWhatsApp");
+      if (names.length) {
+        var msg = "Hello Pettakaran Bikers, I want to book this service bundle:\n\n" +
+          names.join(" + ") + "\nTotal: " + fmt(total) +
+          (separate > total ? " (separately " + fmt(separate) + ", I save " + fmt(separate - total) + ")" : "") +
+          "\n\nPlease share the available slot. Payment at the shop.";
+        waBtn.href = waLink(msg);
+      } else {
+        waBtn.href = waLink("Hello Pettakaran Bikers, I want to book a bike service. Please share the available slot.");
       }
     }
 
